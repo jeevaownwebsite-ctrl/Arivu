@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ArivuPro Question Bank</title>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #F4FAF6;
+        }
+
+
+        /* ================= HEADER ================= */
+
+        header {
+            background-color: #2E8757;
+            color: white;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            padding: 15px 8%;
+        }
+
+
+        .logo img {
+            width: 150px;
+            height: auto;
+            display: block;
+        }
+
+
+        nav a {
+            color: white;
+            text-decoration: none;
+
+            margin-left: 20px;
+
+            padding: 10px 15px;
+
+            font-size: 15px;
+        }
+
+
+        nav a:hover {
+            color: #D8F0E1;
+        }
+
+
+        .signup {
+            background-color: #2e8757;
+            border-radius: 6px;
+        }
+
+
+        /* ================= HERO SECTION ================= */
+
+        .hero {
+
+            min-height: 500px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #2e8757,
+                    #246B45
+                );
+
+            color: white;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 50px;
+
+            padding: 70px 10%;
+        }
+
+
+        .hero-text {
+            max-width: 650px;
+        }
+
+
+        .hero h1 {
+
+            font-size: 52px;
+
+            margin: 0 0 20px 0;
+        }
+
+
+        .hero p {
+
+            font-size: 18px;
+
+            line-height: 1.7;
+
+            color: #E1F2E7;
+        }
+
+
+        .hero-button {
+
+            display: inline-block;
+
+            margin-top: 20px;
+
+            padding: 14px 25px;
+
+            background-color: white;
+
+            color: #246B45;
+
+            text-decoration: none;
+
+            border-radius: 7px;
+
+            font-size: 16px;
+
+            font-weight: bold;
+        }
+
+
+        .hero-button:hover {
+            background-color: #E3F1E9;
+        }
+
+
+        /* ================= QUESTION BOX ================= */
+
+        .question-box {
+
+            width: 320px;
+
+            background-color: white;
+
+            color: #246B45;
+
+            padding: 35px;
+
+            border-radius: 18px;
+
+            text-align: center;
+
+            box-shadow:
+                0 10px 30px
+                rgba(0, 0, 0, 0.20);
+        }
+
+
+        .question-box h2 {
+
+            font-size: 30px;
+
+            margin-top: 0;
+
+            margin-bottom: 25px;
+        }
+
+
+        .question-box p {
+
+            color: #527062;
+
+            border-bottom:
+                1px solid #E3F1E9;
+
+            padding-bottom: 10px;
+        }
+
+
+        /* ================= COURSES ================= */
+
+        .courses {
+
+            background-color: #F4FAF6;
+
+            padding: 70px 10%;
+
+            text-align: center;
+        }
+
+
+        .courses h2 {
+
+            font-size: 38px;
+
+            color: #246B45;
+
+            margin-bottom: 15px;
+        }
+
+
+        .courses-intro {
+
+            color: #66756e;
+
+            font-size: 17px;
+
+            margin-bottom: 45px;
+        }
+
+
+        .course-container {
+
+            display: flex;
+
+            justify-content: center;
+
+            gap: 25px;
+
+            flex-wrap: wrap;
+        }
+
+
+        /* ================= COURSE CARD ================= */
+
+        .course-card {
+
+            width: 290px;
+
+            background-color: white;
+
+            padding: 30px;
+
+            border:
+                1px solid #D7E8DD;
+
+            border-radius: 16px;
+
+            text-align: left;
+
+            box-shadow:
+                0 8px 20px
+                rgba(46, 135, 87, 0.10);
+
+            transition: 0.3s;
+        }
+
+
+        .course-card:hover {
+
+            transform: translateY(-6px);
+
+            box-shadow:
+                0 15px 30px
+                rgba(46, 135, 87, 0.18);
+        }
+
+
+        .course-number {
+
+            width: 55px;
+
+            height: 55px;
+
+            background-color: #E3F1E9;
+
+            color: #2e8757;
+
+            border-radius: 12px;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            font-size: 22px;
+
+            font-weight: bold;
+
+            margin-bottom: 20px;
+        }
+
+
+        .course-card h3 {
+
+            font-size: 28px;
+
+            color: #246B45;
+
+            margin-bottom: 10px;
+        }
+
+
+        .course-card p {
+
+            color: #66756e;
+
+            line-height: 1.6;
+
+            min-height: 55px;
+        }
+
+
+        .course-button {
+
+            display: inline-block;
+
+            margin-top: 15px;
+
+            background-color: #2e8757;
+
+            color: white;
+
+            padding: 12px 20px;
+
+            border-radius: 7px;
+
+            text-decoration: none;
+
+            font-size: 15px;
+        }
+
+
+        .course-button:hover {
+
+            background-color: #246B45;
+        }
+
+
+        /* ================= FOOTER ================= */
+
+        footer {
+
+            background-color: #174B30;
+
+            color: #C8DDD1;
+
+            text-align: center;
+
+            padding: 25px;
+        }
+
+
+        /* ================= MOBILE ================= */
+
+        @media (max-width: 768px) {
+
+            header {
+                padding: 15px 5%;
+            }
+
+
+            nav {
+                display: none;
+            }
+
+
+            .hero {
+
+                flex-direction: column;
+
+                text-align: center;
+
+                padding: 60px 8%;
+            }
+
+
+            .hero h1 {
+                font-size: 38px;
+            }
+
+
+            .question-box {
+                width: 100%;
+                max-width: 350px;
+            }
+
+
+            .courses {
+                padding: 60px 6%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ================= HEADER ================= -->
+
+<header>
+
+    <div class="logo">
+
+        <img src="logo.jpg" alt="ArivuPro Logo">
+
+    </div>
+
+
+    <nav>
+
+        <a href="index.html">Home</a>
+
+        <a href="#courses">Courses</a>
+
+        <a href="#">Sign In</a>
+
+        <a href="#" class="signup">Sign Up</a>
+
+    </nav>
+
+</header>
+
+
+
+<!-- ================= HERO SECTION ================= -->
+
+<section class="hero">
+
+    <div class="hero-text">
+
+        <h1>
+            Welcome to ArivuPro Question Bank
+        </h1>
+
+
+        <p>
+
+            Access professional course question banks,
+            MCQs, subjective questions and answer keys
+            in one place.
+
+        </p>
+
+
+        <a href="#courses" class="hero-button">
+
+            Explore Question Bank →
+
+        </a>
+
+    </div>
+
+
+
+    <div class="question-box">
+
+        <h2>
+            QUESTION BANK
+        </h2>
+
+
+        <p>
+            ✓ MCQ Practice
+        </p>
+
+
+        <p>
+            ✓ Subjective Questions
+        </p>
+
+
+        <p>
+            ✓ Answer Key
+        </p>
+
+
+        <p>
+            ✓ Online Access
+        </p>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= COURSES ================= -->
+
+<section class="courses" id="courses">
+
+    <h2>
+        Indian Professional Courses
+    </h2>
+
+
+    <p class="courses-intro">
+
+        Select your professional course to access
+        the available question bank resources.
+
+    </p>
+
+
+
+    <div class="course-container">
+
+
+        <!-- CA -->
+
+        <div class="course-card">
+
+            <div class="course-number">
+                1
+            </div>
+
+
+            <h3>
+                CA
+            </h3>
+
+
+            <p>
+                Chartered Accountancy question banks
+                for Foundation, Intermediate and Final.
+            </p>
+
+
+            <a href="ca.html" class="course-button">
+
+                Explore CA →
+
+            </a>
+
+        </div>
+
+
+
+        <!-- CS -->
+
+        <div class="course-card">
+
+            <div class="course-number">
+                2
+            </div>
+
+
+            <h3>
+                CS
+            </h3>
+
+
+            <p>
+                Company Secretary question bank
+                resources will be available soon.
+            </p>
+
+
+            <a href="#" class="course-button">
+
+                Coming Soon
+
+            </a>
+
+        </div>
+
+
+
+        <!-- CMA -->
+
+        <div class="course-card">
+
+            <div class="course-number">
+                3
+            </div>
+
+
+            <h3>
+                CMA India
+            </h3>
+
+
+            <p>
+                Cost and Management Accountancy
+                question bank resources coming soon.
+            </p>
+
+
+            <a href="#" class="course-button">
+
+                Coming Soon
+
+            </a>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    © 2026 ArivuPro Academy | Question Bank Portal
+
+</footer>
+
+
+</body>
+
+</html>
