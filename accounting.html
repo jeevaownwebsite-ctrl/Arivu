@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Accounting | ArivuPro Question Bank</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #F4FAF6;
+        }
+
+
+        /* ================= HEADER ================= */
+
+        header {
+            background-color: #246B45;
+            color: white;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            padding: 15px 8%;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #8ED3A8;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 15px;
+        }
+
+        nav a:hover {
+            color: #D8F0E1;
+        }
+
+
+        /* ================= PAGE HEADER ================= */
+
+        .page-header {
+            background: linear-gradient(135deg, #2e8757, #246B45);
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .page-header h1 {
+            font-size: 42px;
+            margin: 0 0 15px;
+        }
+
+        .page-header p {
+            font-size: 17px;
+            color: #E1F2E7;
+            margin: 0;
+        }
+
+
+        /* ================= CHAPTER SECTION ================= */
+
+        .chapter-section {
+            padding: 60px 10%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title h2 {
+            color: #246B45;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: #66756e;
+            font-size: 16px;
+        }
+
+
+        /* ================= CHAPTER GRID ================= */
+
+        .chapter-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+
+        /* ================= CHAPTER CARD ================= */
+
+        .chapter-card {
+            background-color: white;
+            border: 1px solid #D7E8DD;
+            border-radius: 14px;
+            padding: 25px;
+            box-shadow: 0 8px 20px rgba(46, 135, 87, 0.10);
+            transition: 0.3s;
+        }
+
+        .chapter-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(46, 135, 87, 0.18);
+        }
+
+        .chapter-number {
+            display: inline-flex;
+            width: 45px;
+            height: 45px;
+            justify-content: center;
+            align-items: center;
+            background-color: #E3F1E9;
+            color: #2e8757;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .chapter-card h3 {
+            color: #246B45;
+            font-size: 21px;
+            margin: 0 0 12px;
+            line-height: 1.4;
+        }
+
+        .chapter-card p {
+            color: #66756e;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+
+        /* ================= BUTTON ================= */
+
+        .chapter-button {
+            display: inline-block;
+            background-color: #2e8757;
+            color: white;
+            text-decoration: none;
+            padding: 11px 18px;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        .chapter-button:hover {
+            background-color: #246B45;
+        }
+
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            background-color: #174B30;
+            color: #C8DDD1;
+            text-align: center;
+            padding: 22px;
+            margin-top: 30px;
+        }
+
+
+        /* ================= MOBILE ================= */
+
+        @media (max-width: 768px) {
+
+            header {
+                padding: 15px 5%;
+            }
+
+            nav {
+                display: none;
+            }
+
+            .page-header h1 {
+                font-size: 32px;
+            }
+
+            .chapter-section {
+                padding: 50px 6%;
+            }
+
+            .chapter-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ================= HEADER ================= -->
+
+<header>
+
+    <div class="logo">
+        arivu<span>PRO</span>
+    </div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="ca.html">CA</a>
+        <a href="ca-foundation.html">Foundation</a>
+    </nav>
+
+</header>
+
+
+
+<!-- ================= PAGE HEADER ================= -->
+
+<section class="page-header">
+
+    <h1>CA Foundation – Accounting</h1>
+
+    <p>
+        Select a chapter to access MCQ and Subjective Question Banks
+    </p>
+
+</section>
+
+
+
+<!-- ================= CHAPTERS ================= -->
+
+<section class="chapter-section">
+
+    <div class="section-title">
+
+        <h2>Accounting Chapters</h2>
+
+        <p>
+            Choose the chapter you want to practice.
+        </p>
+
+    </div>
+
+
+    <div class="chapter-grid">
+
+
+        <!-- CHAPTER 1 -->
+
+        <div class="chapter-card">
+
+            <div class="chapter-number">1</div>
+
+            <h3>Theoretical Framework</h3>
+
+            <p>
+                Basic accounting concepts, principles,
+                conventions and accounting standards.
+            </p>
+
+            <a href="question-type.html?chapter=theoretical"
+               class="chapter-button">
+
+                View Questions →
+
+            </a>
+
+        </div>
+
+
+        <!-- CHAPTER 2 -->
+
+        <div class="chapter-card">
+
+            <div class="chapter-number">2</div>
+
+            <h3>Accounting Process</h3>
+
+            <p>
+                Journal, ledger, trial balance and
+                the basic accounting process.
+            </p>
+
+            <a href="question-type.html?chapter=process"
+               class="chapter-button">
+
+                View Questions →
+
+            </a>
+
+        </div>
+
+
+        <!-- CHAPTER 3 -->
+
+        <div class="chapter-card">
+
+            <div class="chapter-number">3</div>
+
+            <h3>Bank Reconciliation Statement</h3>
+
+            <p>
+                Understanding bank reconciliation
+                and related accounting adjustments.
+            </p>
+
+            <a href="question-type.html?chapter=brs"
+               class="chapter-button">
+
+                View Questions →
+
+            </a>
+
+        </div>
+
+
+        <!-- CHAPTER 4 -->
+
+        <div class="chapter-card">
+
+            <div class="chapter-number">4</div>
+
+            <h3>Inventories</h3>
+
+            <p>
+                Inventory valuation and related
+                accounting concepts.
+            </p>
+
+            <a href="question-type.html?chapter=inventories"
+               class="chapter-button">
+
+                View Questions →
+
+            </a>
+
+        </div>
+
+
+        <!-- CHAPTER 5 -->
+
+        <div class="chapter-card">
+
+            <div class="chapter-number">5</div>
+
+            <h3>Concept and Accounting of Depreciation</h3>
+
+            <p>
+                Depreciation concepts, methods and
+                accounting treatment.
+            </p>
+
+            <a href="question-type.html?chapter=depreciation"
+               class="chapter-button">
+
+                View Questions →
+
+            </a>
+
+        </div>
+
+
+        <!-- CHAPTER 6 -->
+
+        <div class="chapter-card">
+
+            <div class="chapter-number">6</div>
+
+            <h3>Bills of Exchange and Promissory Notes</h3>
+
+            <p>
+                Concepts and accounting treatment
+                relating to bills and notes.
+            </p>
+
+            <a href="question-type.html?chapter=bills"
+               class="chapter-button">
+
+                View Questions →
+
+            </a>
+
+        </div>
+
+
+        <!-- CHAPTER 7 -->
+
+        <div class="chapter-card">
+
+            <div class="chapter-number">7</div>
+
+            <h3>Final Accounts of Sole Proprietors</h3>
+
+            <p>
+                Preparation of trading, profit and
+                loss account and balance sheet.
+            </p>
+
+            <a href="question-type.html?chapter=finalaccounts"
+               class="chapter-button">
+
+                View Questions →
+
+            </a>
+
+        </div>
+
+
+        <!-- CHAPTER 8 -->
+
+        <div class="chapter-card">
+
+            <div class="chapter-number">8</div>
+
+            <h3>Financial Statements of Not-for-Profit Organisations</h3>
+
+            <p>
+                Preparation of financial statements
+                for not-for-profit organisations.
+            </p>
+
+            <a href="question-type.html?chapter=npo"
+               class="chapter-button">
+
+                View Questions →
+
+            </a>
+
+        </div>
+
+
+        <!-- CHAPTER 9 -->
+
+        <div class="chapter-card">
+
+            <div class="chapter-number">9</div>
+
+            <h3>Accounts from Incomplete Records</h3>
+
+            <p>
+                Preparation of accounts from
+                incomplete accounting records.
+            </p>
+
+            <a href="question-type.html?chapter=incomplete"
+               class="chapter-button">
+
+                View Questions →
+
+            </a>
+
+        </div>
+
+
+        <!-- CHAPTER 10 -->
+
+        <div class="chapter-card">
+
+            <div class="chapter-number">10</div>
+
+            <h3>Partnership Accounts</h3>
+
+            <p>
+                Accounting treatment relating to
+                partnership businesses.
+            </p>
+
+            <a href="question-type.html?chapter=partnership"
+               class="chapter-button">
+
+                View Questions →
+
+            </a>
+
+        </div>
+
+
+        <!-- CHAPTER 11 -->
+
+        <div class="chapter-card">
+
+            <div class="chapter-number">11</div>
+
+            <h3>Company Accounts</h3>
+
+            <p>
+                Basic accounting treatment relating
+                to company accounts.
+            </p>
+
+            <a href="question-type.html?chapter=company"
+               class="chapter-button">
+
+                View Questions →
+
+            </a>
+
+        </div>
+
+
+        <!-- CHAPTER 12 -->
+
+        <div class="chapter-card">
+
+            <div class="chapter-number">12</div>
+
+            <h3>Accounting for Special Transactions</h3>
+
+            <p>
+                Accounting treatment for selected
+                special business transactions.
+            </p>
+
+            <a href="question-type.html?chapter=specialtransactions"
+               class="chapter-button">
+
+                View Questions →
+
+            </a>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    © 2026 ArivuPro Academy | Question Bank Portal
+
+</footer>
+
+
+</body>
+
+</html>

@@ -1,0 +1,2381 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>ArivuPro Academy - MCQ Practice</title>
+
+<style>
+
+/* =========================
+   BASIC
+========================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f8f6;
+    color: #333;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+header {
+    background: #2e8757;
+    color: white;
+    padding: 18px 30px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 25px;
+}
+
+header p {
+    margin-top: 6px;
+    font-size: 15px;
+}
+
+
+/* =========================
+   MAIN
+========================= */
+
+.main-container {
+    display: flex;
+    max-width: 1400px;
+    margin: 30px auto;
+    gap: 25px;
+    padding: 0 20px;
+}
+
+
+/* =========================
+   QUESTION AREA
+========================= */
+
+.question-area {
+
+    flex: 1;
+
+    background: white;
+
+    padding: 30px;
+
+    border-radius: 12px;
+
+    min-height: 550px;
+
+    box-shadow:
+    0 3px 12px
+    rgba(0,0,0,0.08);
+
+}
+
+
+/* =========================
+   PALETTE
+========================= */
+
+.palette-area {
+
+    width: 320px;
+
+    background: white;
+
+    padding: 25px;
+
+    border-radius: 12px;
+
+    height: fit-content;
+
+    box-shadow:
+    0 3px 12px
+    rgba(0,0,0,0.08);
+
+}
+
+.palette-area h2 {
+
+    text-align: center;
+
+    color: #2e8757;
+
+    margin-bottom: 20px;
+
+}
+
+
+.question-palette {
+
+    display: grid;
+
+    grid-template-columns:
+    repeat(5, 1fr);
+
+    gap: 10px;
+
+}
+
+.palette-btn {
+
+    height: 42px;
+
+    border: none;
+
+    border-radius: 7px;
+
+    background: #e4efe9;
+
+    color: #2e8757;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+}
+
+.palette-btn:hover {
+
+    background: #b9dfc6;
+
+}
+
+.palette-btn.current {
+
+    background: #2e8757;
+
+    color: white;
+
+}
+
+.palette-btn.answered {
+
+    background: #74b98f;
+
+    color: white;
+
+}
+
+
+/* =========================
+   PROGRESS
+========================= */
+
+.progress-box {
+
+    margin-bottom: 25px;
+
+    background: #edf6f0;
+
+    padding: 12px;
+
+    border-radius: 8px;
+
+    text-align: center;
+
+    color: #2e8757;
+
+    font-weight: bold;
+
+}
+
+
+/* =========================
+   QUESTION
+========================= */
+
+.question-number {
+
+    color: #2e8757;
+
+    font-weight: bold;
+
+    margin-bottom: 15px;
+
+    font-size: 17px;
+
+}
+
+.question-tag {
+
+    display: inline-block;
+
+    background: #e4efe9;
+
+    color: #2e8757;
+
+    padding: 7px 12px;
+
+    border-radius: 20px;
+
+    margin-bottom: 20px;
+
+    font-size: 13px;
+
+}
+
+.question-text {
+
+    font-size: 21px;
+
+    font-weight: bold;
+
+    line-height: 1.5;
+
+    margin-bottom: 30px;
+
+}
+
+
+/* =========================
+   OPTIONS
+========================= */
+
+.options {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 15px;
+
+}
+
+.option {
+
+    border:
+    1px solid #d8e7de;
+
+    padding: 15px;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+
+}
+
+.option:hover {
+
+    background: #edf6f0;
+
+}
+
+.option.selected {
+
+    background: #cce6d6;
+
+    border:
+    2px solid #2e8757;
+
+}
+
+.option.correct {
+
+    background: #b9dfc6;
+
+    border:
+    2px solid #2e8757;
+
+    color: #155b34;
+
+    font-weight: bold;
+
+}
+
+.option.wrong {
+
+    background: #f8d7d7;
+
+    border:
+    2px solid #c0392b;
+
+    color: #8b1e14;
+
+    font-weight: bold;
+
+}
+
+.option input {
+
+    margin-right: 10px;
+
+}
+
+
+/* =========================
+   ANSWER BOX
+========================= */
+
+.answer-box {
+
+    display: none;
+
+    margin-top: 25px;
+
+    padding: 18px;
+
+    background: #edf6f0;
+
+    border-left:
+    5px solid #2e8757;
+
+    border-radius: 8px;
+
+    line-height: 1.7;
+
+}
+
+.answer-box.show {
+
+    display: block;
+
+}
+
+
+/* =========================
+   BUTTONS
+========================= */
+
+.action-buttons {
+
+    display: flex;
+
+    gap: 15px;
+
+    margin-top: 30px;
+
+    flex-wrap: wrap;
+
+}
+
+.action-btn {
+
+    background: #2e8757;
+
+    color: white;
+
+    border: none;
+
+    padding: 12px 20px;
+
+    border-radius: 7px;
+
+    font-size: 15px;
+
+    cursor: pointer;
+
+}
+
+.action-btn:hover {
+
+    background: #246b45;
+
+}
+
+
+/* =========================
+   NAVIGATION
+========================= */
+
+.navigation {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    margin-top: 30px;
+
+}
+
+.nav-btn {
+
+    background: #2e8757;
+
+    color: white;
+
+    border: none;
+
+    padding: 12px 25px;
+
+    border-radius: 7px;
+
+    font-size: 15px;
+
+    cursor: pointer;
+
+}
+
+.nav-btn:hover {
+
+    background: #246b45;
+
+}
+
+.nav-btn:disabled {
+
+    background: #cccccc;
+
+    cursor: not-allowed;
+
+}
+
+
+/* =========================
+   LEGEND
+========================= */
+
+.legend {
+
+    margin-top: 25px;
+
+    font-size: 13px;
+
+}
+
+.legend div {
+
+    margin-bottom: 10px;
+
+}
+
+.legend-box {
+
+    display: inline-block;
+
+    width: 18px;
+
+    height: 18px;
+
+    border-radius: 4px;
+
+    vertical-align: middle;
+
+    margin-right: 8px;
+
+}
+
+.not-answered {
+
+    background: #e4efe9;
+
+}
+
+.current-q {
+
+    background: #2e8757;
+
+}
+
+.answered-q {
+
+    background: #74b98f;
+
+}
+
+
+/* =========================
+   ANSWER KEY PAGE
+========================= */
+
+.answer-key-page {
+
+    display: none;
+
+    max-width: 1100px;
+
+    margin: 30px auto;
+
+    background: white;
+
+    padding: 35px;
+
+    border-radius: 12px;
+
+    box-shadow:
+    0 3px 12px
+    rgba(0,0,0,0.08);
+
+}
+
+.answer-key-page h2 {
+
+    color: #2e8757;
+
+    text-align: center;
+
+    margin-bottom: 10px;
+
+}
+
+.answer-key-page p {
+
+    text-align: center;
+
+    margin-bottom: 30px;
+
+}
+
+.answer-list {
+
+    display: grid;
+
+    grid-template-columns:
+    repeat(4, 1fr);
+
+    gap: 15px;
+
+}
+
+.answer-item {
+
+    background: #edf6f0;
+
+    padding: 15px;
+
+    border-radius: 8px;
+
+    text-align: center;
+
+    border-left:
+    4px solid #2e8757;
+
+}
+
+.answer-item strong {
+
+    color: #2e8757;
+
+}
+
+.answer-key-buttons {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 15px;
+
+    flex-wrap: wrap;
+
+    margin-top: 35px;
+
+}
+
+
+/* =========================
+   COMPLETION PAGE
+========================= */
+
+.completion-page {
+
+    display: none;
+
+    max-width: 800px;
+
+    margin: 50px auto;
+
+    background: white;
+
+    padding: 45px;
+
+    text-align: center;
+
+    border-radius: 15px;
+
+    box-shadow:
+    0 3px 15px
+    rgba(0,0,0,0.10);
+
+}
+
+.completion-page h1 {
+
+    color: #2e8757;
+
+    margin-bottom: 20px;
+
+}
+
+.completion-page p {
+
+    margin-bottom: 25px;
+
+    line-height: 1.6;
+
+}
+
+.completion-buttons {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 15px;
+
+    flex-wrap: wrap;
+
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+
+    background: #246b45;
+
+    color: white;
+
+    text-align: center;
+
+    padding: 18px;
+
+    margin-top: 40px;
+
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width: 900px) {
+
+    .main-container {
+
+        flex-direction: column;
+
+    }
+
+    .palette-area {
+
+        width: 100%;
+
+    }
+
+    .question-palette {
+
+        grid-template-columns:
+        repeat(6, 1fr);
+
+    }
+
+    .answer-list {
+
+        grid-template-columns:
+        repeat(2, 1fr);
+
+    }
+
+}
+
+
+@media(max-width: 500px) {
+
+    .answer-list {
+
+        grid-template-columns:
+        1fr;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     HEADER
+========================= -->
+
+<header>
+
+<h1>ArivuPro Academy</h1>
+
+<p id="chapterTitle">
+
+CA Foundation - MCQ Practice
+
+</p>
+
+</header>
+
+
+
+<!-- =========================
+     MCQ PAGE
+========================= -->
+
+<div
+class="main-container"
+id="mcqPage">
+
+
+<div class="question-area">
+
+
+<div
+class="progress-box"
+id="progress">
+
+Question 1 of 60
+
+</div>
+
+
+<div
+class="question-number"
+id="questionNumber">
+
+Question 1
+
+</div>
+
+
+<div
+class="question-tag"
+id="questionTag">
+
+ICAI Study Material
+
+</div>
+
+
+<div
+class="question-text"
+id="questionText">
+
+</div>
+
+
+<div
+class="options"
+id="options">
+
+</div>
+
+
+<div
+class="answer-box"
+id="answerBox">
+
+<strong>
+Correct Answer:
+</strong>
+
+<span id="correctAnswer"></span>
+
+<br>
+
+<span id="explanation"></span>
+
+</div>
+
+
+<div class="action-buttons">
+
+
+<button
+class="action-btn"
+onclick="showAnswer()">
+
+Show Answer
+
+</button>
+
+
+<button
+class="action-btn"
+onclick="openAnswerKey()">
+
+Answer Key
+
+</button>
+
+
+</div>
+
+
+<div class="navigation">
+
+
+<button
+class="nav-btn"
+id="prevBtn"
+onclick="previousQuestion()">
+
+← Previous
+
+</button>
+
+
+<button
+class="nav-btn"
+id="nextBtn"
+onclick="nextQuestion()">
+
+Next →
+
+</button>
+
+
+</div>
+
+
+</div>
+
+
+
+<div class="palette-area">
+
+
+<h2>
+Question Palette
+</h2>
+
+
+<div
+class="question-palette"
+id="questionPalette">
+</div>
+
+
+<div class="legend">
+
+
+<div>
+
+<span
+class="legend-box not-answered">
+</span>
+
+Not Answered
+
+</div>
+
+
+<div>
+
+<span
+class="legend-box current-q">
+</span>
+
+Current Question
+
+</div>
+
+
+<div>
+
+<span
+class="legend-box answered-q">
+</span>
+
+Answered
+
+</div>
+
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- =========================
+     COMPLETION PAGE
+========================= -->
+
+<div
+class="completion-page"
+id="completionPage">
+
+
+<h1>
+🎉 Chapter Completed!
+</h1>
+
+
+<p>
+
+You have reached the end of this chapter.
+
+You can now review the complete
+answer key or download all
+questions with answers.
+
+</p>
+
+
+<div class="completion-buttons">
+
+
+<button
+class="action-btn"
+onclick="openAnswerKey()">
+
+View Complete Answer Key
+
+</button>
+
+
+<button
+class="action-btn"
+onclick="downloadPDF()">
+
+📄 Download Chapter PDF
+
+</button>
+
+
+<button
+class="action-btn"
+onclick="backToQuestions()">
+
+Back to Questions
+
+</button>
+
+
+</div>
+
+</div>
+
+
+
+<!-- =========================
+     ANSWER KEY PAGE
+========================= -->
+
+<div
+class="answer-key-page"
+id="answerKeyPage">
+
+
+<h2>
+Complete Answer Key
+</h2>
+
+
+<p id="answerKeyChapter">
+</p>
+
+
+<div
+class="answer-list"
+id="answerList">
+</div>
+
+
+<div class="answer-key-buttons">
+
+
+<button
+class="action-btn"
+onclick="backToQuestions()">
+
+← Back to Questions
+
+</button>
+
+
+<button
+class="action-btn"
+onclick="downloadPDF()">
+
+📄 Download Chapter PDF
+
+</button>
+
+
+</div>
+
+</div>
+
+
+
+<footer>
+
+© 2026 ArivuPro Academy |
+CA Foundation Learning Platform
+
+</footer>
+
+
+
+<!-- =========================
+     CHAPTER FILES
+========================= -->
+
+<script src="theoretical.js"></script>
+
+<script src="process.js"></script>
+
+<script src="brs.js"></script>
+
+<script src="inventories.js"></script>
+
+<script src="depreciation.js"></script>
+
+<script src="bills.js"></script>
+
+<script src="finalaccounts.js"></script>
+
+<script src="npo.js"></script>
+
+<script src="incomplete.js"></script>
+
+<script src="partnership.js"></script>
+
+<script src="company.js"></script>
+
+
+
+<script>
+
+/* =========================
+   GET CHAPTER
+========================= */
+
+const urlParams =
+new URLSearchParams(
+window.location.search
+);
+
+const chapter =
+urlParams.get("chapter")
+||
+"theoretical";
+
+
+/* =========================
+   QUESTIONS
+========================= */
+
+let questions = [];
+
+if (
+window.questionBank &&
+window.questionBank[chapter]
+) {
+
+questions =
+window.questionBank[chapter];
+
+}
+
+
+/* =========================
+   CURRENT QUESTION
+========================= */
+
+let currentQuestion = 0;
+
+
+/* =========================
+   USER ANSWERS
+========================= */
+
+let userAnswers = [];
+
+
+/* =========================
+   CHAPTER NAMES
+========================= */
+
+const chapterNames = {
+
+theoretical:
+"Chapter 1 - Theoretical Framework",
+
+process:
+"Chapter 2 - Accounting Process",
+
+brs:
+"Chapter 3 - Bank Reconciliation Statement",
+
+inventories:
+"Chapter 4 - Inventories",
+
+depreciation:
+"Chapter 5 - Concept and Accounting of Depreciation",
+
+bills:
+"Chapter 6 - Bills of Exchange and Promissory Notes",
+
+finalaccounts:
+"Chapter 7 - Final Accounts of Sole Proprietors",
+
+npo:
+"Chapter 8 - Financial Statements of Not-for-Profit Organisations",
+
+incomplete:
+"Chapter 9 - Accounts from Incomplete Records",
+
+partnership:
+"Chapter 10 - Partnership Accounts",
+
+company:
+"Chapter 11 - Company Accounts"
+
+};
+
+
+/* =========================
+   CHAPTER TITLE
+========================= */
+
+document
+.getElementById("chapterTitle")
+.innerText =
+
+chapterNames[chapter]
+||
+"CA Foundation - MCQ Practice";
+
+
+/* =========================
+   LOAD QUESTION
+========================= */
+
+function loadQuestion() {
+
+if (questions.length === 0) {
+
+document
+.getElementById("questionText")
+.innerText =
+"Questions are not available for this chapter.";
+
+return;
+
+}
+
+const q =
+questions[currentQuestion];
+
+
+document
+.getElementById("questionNumber")
+.innerText =
+
+"Question "
++
+(currentQuestion + 1);
+
+
+document
+.getElementById("progress")
+.innerText =
+
+"Question "
++
+(currentQuestion + 1)
++
+" of "
++
+questions.length;
+
+
+document
+.getElementById("questionTag")
+.innerText =
+
+q.tag
+||
+"MCQ Practice";
+
+
+document
+.getElementById("questionText")
+.innerText =
+
+q.question;
+
+
+document
+.getElementById("answerBox")
+.classList.remove("show");
+
+
+const optionsDiv =
+document.getElementById("options");
+
+
+optionsDiv.innerHTML = "";
+
+
+q.options.forEach(
+function(option, index) {
+
+const optionDiv =
+document.createElement("div");
+
+
+optionDiv.className =
+"option";
+
+
+const radio =
+document.createElement("input");
+
+
+radio.type = "radio";
+
+radio.name = "answer";
+
+radio.value =
+String.fromCharCode(
+65 + index
+);
+
+
+if (
+userAnswers[currentQuestion]
+===
+radio.value
+) {
+
+radio.checked = true;
+
+optionDiv.classList.add(
+"selected"
+);
+
+}
+
+
+radio.addEventListener(
+"change",
+function() {
+
+userAnswers[currentQuestion] =
+this.value;
+
+updatePalette();
+
+document
+.querySelectorAll(".option")
+.forEach(
+function(item) {
+
+item.classList.remove(
+"selected"
+);
+
+});
+
+optionDiv.classList.add(
+"selected"
+);
+
+});
+
+
+const label =
+document.createElement("label");
+
+
+label.innerText =
+
+radio.value
++
+". "
++
+option;
+
+
+optionDiv.appendChild(radio);
+
+optionDiv.appendChild(label);
+
+
+optionDiv.addEventListener(
+"click",
+function() {
+
+radio.checked = true;
+
+userAnswers[currentQuestion] =
+radio.value;
+
+document
+.querySelectorAll(".option")
+.forEach(
+function(item) {
+
+item.classList.remove(
+"selected"
+);
+
+});
+
+optionDiv.classList.add(
+"selected"
+);
+
+updatePalette();
+
+});
+
+
+optionsDiv.appendChild(
+optionDiv
+);
+
+});
+
+
+
+document
+.getElementById("prevBtn")
+.disabled =
+
+currentQuestion === 0;
+
+
+if (
+currentQuestion ===
+questions.length - 1
+) {
+
+document
+.getElementById("nextBtn")
+.innerText =
+"Finish Chapter →";
+
+}
+else {
+
+document
+.getElementById("nextBtn")
+.innerText =
+"Next →";
+
+}
+
+
+updatePalette();
+
+}
+
+
+/* =========================
+   PALETTE
+========================= */
+
+function createPalette() {
+
+const palette =
+document.getElementById(
+"questionPalette"
+);
+
+palette.innerHTML = "";
+
+
+questions.forEach(
+function(question, index) {
+
+const button =
+document.createElement("button");
+
+
+button.innerText =
+index + 1;
+
+button.className =
+"palette-btn";
+
+
+button.onclick =
+function() {
+
+currentQuestion =
+index;
+
+backToQuestions();
+
+loadQuestion();
+
+};
+
+
+palette.appendChild(button);
+
+});
+
+}
+
+
+/* =========================
+   UPDATE PALETTE
+========================= */
+
+function updatePalette() {
+
+const buttons =
+document.querySelectorAll(
+".palette-btn"
+);
+
+
+buttons.forEach(
+function(button, index) {
+
+button.classList.remove(
+"current"
+);
+
+button.classList.remove(
+"answered"
+);
+
+
+if (userAnswers[index]) {
+
+button.classList.add(
+"answered"
+);
+
+}
+
+
+if (index === currentQuestion) {
+
+button.classList.add(
+"current"
+);
+
+}
+
+});
+
+}
+
+
+/* =========================
+   NEXT
+========================= */
+
+function nextQuestion() {
+
+if (
+currentQuestion ===
+questions.length - 1
+) {
+
+showCompletionPage();
+
+return;
+
+}
+
+currentQuestion++;
+
+loadQuestion();
+
+}
+
+
+/* =========================
+   PREVIOUS
+========================= */
+
+function previousQuestion() {
+
+if (currentQuestion > 0) {
+
+currentQuestion--;
+
+loadQuestion();
+
+}
+
+}
+
+
+/* =========================
+   SHOW ANSWER
+========================= */
+
+function showAnswer() {
+
+const q =
+questions[currentQuestion];
+
+
+const answer =
+q.answer;
+
+
+document
+.getElementById("correctAnswer")
+.innerText =
+answer;
+
+
+document
+.getElementById("explanation")
+.innerText =
+
+q.explanation
+||
+"Refer to the correct option above.";
+
+
+document
+.getElementById("answerBox")
+.classList.add("show");
+
+
+const optionDivs =
+document.querySelectorAll(".option");
+
+
+optionDivs.forEach(
+function(optionDiv, index) {
+
+const letter =
+String.fromCharCode(
+65 + index
+);
+
+
+optionDiv.classList.remove(
+"correct"
+);
+
+optionDiv.classList.remove(
+"wrong"
+);
+
+
+if (letter === answer) {
+
+optionDiv.classList.add(
+"correct"
+);
+
+}
+
+
+if (
+userAnswers[currentQuestion]
+&&
+letter ===
+userAnswers[currentQuestion]
+&&
+letter !== answer
+) {
+
+optionDiv.classList.add(
+"wrong"
+);
+
+}
+
+});
+
+}
+
+
+/* =========================
+   COMPLETION
+========================= */
+
+function showCompletionPage() {
+
+document
+.getElementById("mcqPage")
+.style.display =
+"none";
+
+
+document
+.getElementById("answerKeyPage")
+.style.display =
+"none";
+
+
+document
+.getElementById("completionPage")
+.style.display =
+"block";
+
+
+window.scrollTo(0,0);
+
+}
+
+
+/* =========================
+   ANSWER KEY
+========================= */
+
+function openAnswerKey() {
+
+document
+.getElementById("mcqPage")
+.style.display =
+"none";
+
+
+document
+.getElementById("completionPage")
+.style.display =
+"none";
+
+
+document
+.getElementById("answerKeyPage")
+.style.display =
+"block";
+
+
+document
+.getElementById("answerKeyChapter")
+.innerText =
+
+chapterNames[chapter]
+||
+"CA Foundation MCQ";
+
+
+const answerList =
+document.getElementById(
+"answerList"
+);
+
+answerList.innerHTML = "";
+
+
+questions.forEach(
+function(q,index) {
+
+const item =
+document.createElement("div");
+
+
+item.className =
+"answer-item";
+
+
+item.innerHTML =
+
+"<strong>Question "
++
+(index + 1)
++
+"</strong>"
++
+"<br><br>"
++
+"Answer: "
++
+"<strong>"
++
+q.answer
++
+"</strong>";
+
+
+answerList.appendChild(item);
+
+});
+
+
+window.scrollTo(0,0);
+
+}
+
+
+/* =========================
+   BACK
+========================= */
+
+function backToQuestions() {
+
+document
+.getElementById("completionPage")
+.style.display =
+"none";
+
+
+document
+.getElementById("answerKeyPage")
+.style.display =
+"none";
+
+
+document
+.getElementById("mcqPage")
+.style.display =
+"flex";
+
+
+loadQuestion();
+
+window.scrollTo(0,0);
+
+}
+
+
+/* =========================================================
+   PDF DOWNLOAD
+   ========================================================= */
+
+function downloadPDF() {
+
+
+let pdfContent = "";
+
+
+/* =========================
+   QUESTIONS
+========================= */
+
+questions.forEach(
+function(q,index) {
+
+
+pdfContent += `
+
+<div class="question">
+
+
+<div class="question-number">
+
+Question ${index + 1}
+
+</div>
+
+
+<p class="question-text">
+
+${q.question}
+
+</p>
+
+
+<div class="options">
+
+`;
+
+
+q.options.forEach(
+function(option,optionIndex) {
+
+
+const letter =
+String.fromCharCode(
+65 + optionIndex
+);
+
+
+pdfContent += `
+
+<p>
+
+${letter}. ${option}
+
+</p>
+
+`;
+
+});
+
+
+pdfContent += `
+
+</div>
+
+
+<p class="answer">
+
+<strong>
+
+Correct Answer: ${q.answer}
+
+</strong>
+
+</p>
+
+`;
+
+
+if (
+q.explanation &&
+q.explanation.trim() !== ""
+) {
+
+
+pdfContent += `
+
+<p class="explanation">
+
+<strong>
+Explanation:
+</strong>
+
+${q.explanation}
+
+</p>
+
+`;
+
+}
+
+
+pdfContent += `
+
+</div>
+
+`;
+
+});
+
+
+/* =========================
+   ANSWER KEY
+========================= */
+
+let answerKeyContent = "";
+
+
+questions.forEach(
+function(q,index) {
+
+
+answerKeyContent += `
+
+<div class="key-item">
+
+Question ${index + 1}
+
+:
+
+<strong>
+
+${q.answer}
+
+</strong>
+
+</div>
+
+`;
+
+});
+
+
+/* =========================
+   OPEN PRINT WINDOW
+========================= */
+
+const printWindow =
+window.open(
+"",
+"_blank"
+);
+
+
+printWindow.document.write(`
+
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<title>
+
+${chapterNames[chapter]}
+
+</title>
+
+
+<style>
+
+/* ==================================
+   PAGE SETUP
+================================== */
+
+@page {
+
+    size: A4;
+
+    margin: 0;
+
+}
+
+
+/* ==================================
+   BODY
+================================== */
+
+html,
+body {
+
+    margin: 0;
+
+    padding: 0;
+
+    font-family:
+    "Times New Roman",
+    Times,
+    serif;
+
+    font-size: 12px;
+
+    color: #111;
+
+}
+
+
+/* ==================================
+   EVERY PRINT PAGE
+================================== */
+
+.print-page {
+
+    position: relative;
+
+    width: 210mm;
+
+    min-height: 297mm;
+
+    padding-top: 1in;
+
+    padding-right: 1in;
+
+    padding-bottom: 1in;
+
+    padding-left: 1in;
+
+    border:
+    1.5px solid #333;
+
+    box-sizing: border-box;
+
+    page-break-after: always;
+
+    overflow: hidden;
+
+}
+
+
+/* ==================================
+   WATERMARK LOGO
+================================== */
+
+.watermark {
+
+    position: fixed;
+
+    top: 50%;
+
+    left: 50%;
+
+    transform:
+    translate(-50%, -50%);
+
+    width: 300px;
+
+    opacity: 0.06;
+
+    z-index: 0;
+
+}
+
+
+/* ==================================
+   CONTENT
+================================== */
+
+.content {
+
+    position: relative;
+
+    z-index: 2;
+
+}
+
+
+/* ==================================
+   HEADER
+================================== */
+
+.pdf-header {
+
+    text-align: center;
+
+    margin-bottom: 18px;
+
+    border-bottom:
+    1px solid #999;
+
+    padding-bottom: 8px;
+
+}
+
+
+.pdf-header h1 {
+
+    font-size: 16px;
+
+    margin: 0 0 5px 0;
+
+}
+
+
+.pdf-header p {
+
+    font-size: 12px;
+
+    margin: 0;
+
+}
+
+
+/* ==================================
+   QUESTION
+================================== */
+
+.question {
+
+    margin-bottom: 14px;
+
+    padding-bottom: 10px;
+
+    border-bottom:
+    1px solid #ddd;
+
+    page-break-inside: avoid;
+
+}
+
+
+.question-number {
+
+    font-weight: bold;
+
+    margin-bottom: 5px;
+
+}
+
+
+.question-text {
+
+    font-weight: bold;
+
+    margin: 0 0 6px 0;
+
+    line-height: 1.25;
+
+}
+
+
+.options {
+
+    margin-left: 15px;
+
+}
+
+
+.options p {
+
+    margin: 2px 0;
+
+    line-height: 1.25;
+
+}
+
+
+.answer {
+
+    margin:
+    5px 0;
+
+    padding: 4px 7px;
+
+    background: #f0f6f2;
+
+    border-left:
+    3px solid #2e8757;
+
+}
+
+
+.explanation {
+
+    margin: 4px 0;
+
+    line-height: 1.25;
+
+}
+
+
+/* ==================================
+   ANSWER KEY
+================================== */
+
+.answer-key {
+
+    page-break-before: always;
+
+}
+
+
+.answer-key h2 {
+
+    text-align: center;
+
+    font-size: 15px;
+
+    margin-bottom: 15px;
+
+}
+
+
+.key-grid {
+
+    display: grid;
+
+    grid-template-columns:
+    repeat(5, 1fr);
+
+    gap: 6px;
+
+}
+
+
+.key-item {
+
+    padding: 7px;
+
+    border:
+    1px solid #ccc;
+
+    text-align: center;
+
+}
+
+
+/* ==================================
+   PAGE NUMBER
+================================== */
+
+.page-number {
+
+    position: absolute;
+
+    bottom: 0.35in;
+
+    left: 0;
+
+    width: 100%;
+
+    text-align: center;
+
+    font-size: 12px;
+
+    z-index: 5;
+
+}
+
+
+/* ==================================
+   PRINT
+================================== */
+
+@media print {
+
+    body {
+
+        margin: 0;
+
+    }
+
+    .print-page {
+
+        page-break-after: always;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     PAGE 1+
+========================= -->
+
+<div class="print-page">
+
+
+<img
+src="logo.jpg"
+class="watermark"
+alt="ArivuPro Academy">
+
+
+<div class="content">
+
+
+<div class="pdf-header">
+
+<h1>
+ArivuPro Academy
+</h1>
+
+<p>
+${chapterNames[chapter]}
+</p>
+
+</div>
+
+
+${pdfContent}
+
+
+</div>
+
+
+<div class="page-number">
+
+Page 1
+
+</div>
+
+
+</div>
+
+
+
+<!-- =========================
+     ANSWER KEY PAGE
+========================= -->
+
+<div class="print-page">
+
+
+<img
+src="logo.jpg"
+class="watermark"
+alt="ArivuPro Academy">
+
+
+<div class="content">
+
+
+<div class="pdf-header">
+
+<h1>
+ArivuPro Academy
+</h1>
+
+<p>
+${chapterNames[chapter]}
+</p>
+
+</div>
+
+
+<div class="answer-key">
+
+
+<h2>
+Complete Answer Key
+</h2>
+
+
+<div class="key-grid">
+
+${answerKeyContent}
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+<div class="page-number">
+
+Page 2
+
+</div>
+
+
+</div>
+
+
+<script>
+
+window.onload = function() {
+
+    window.print();
+
+};
+
+<\/script>
+
+
+</body>
+
+</html>
+
+`);
+
+
+printWindow.document.close();
+
+}
+
+
+/* =========================
+   START
+========================= */
+
+createPalette();
+
+loadQuestion();
+
+</script>
+
+
+</body>
+
+</html>

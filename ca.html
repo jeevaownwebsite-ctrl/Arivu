@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>CA Question Bank | ArivuPro</title>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        body {
+
+            margin: 0;
+
+            font-family: Arial, sans-serif;
+
+            background-color: #F4FAF6;
+
+        }
+
+
+        /* HEADER */
+
+        header {
+
+            background-color: #246B45;
+
+            color: white;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            padding: 15px 8%;
+
+        }
+
+
+        .logo {
+
+            font-size: 28px;
+
+            font-weight: bold;
+
+        }
+
+
+        .logo span {
+
+            color: #8ED3A8;
+
+        }
+
+
+        nav a {
+
+            color: white;
+
+            text-decoration: none;
+
+            margin-left: 20px;
+
+            font-size: 15px;
+
+        }
+
+
+        nav a:hover {
+
+            color: #BDE6CA;
+
+        }
+
+
+        /* PAGE TITLE */
+
+        .page-header {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #2e8757,
+                    #246B45
+                );
+
+            color: white;
+
+            text-align: center;
+
+            padding: 70px 20px;
+
+        }
+
+
+        .page-header h1 {
+
+            font-size: 45px;
+
+            margin-bottom: 15px;
+
+        }
+
+
+        .page-header p {
+
+            font-size: 18px;
+
+            color: #E1F2E7;
+
+        }
+
+
+        /* LEVEL SECTION */
+
+        .level-section {
+
+            padding: 70px 10%;
+
+        }
+
+
+        .level-title {
+
+            text-align: center;
+
+            margin-bottom: 50px;
+
+        }
+
+
+        .level-title h2 {
+
+            font-size: 35px;
+
+            color: #246B45;
+
+        }
+
+
+        .level-title p {
+
+            color: #66756e;
+
+            font-size: 17px;
+
+        }
+
+
+        /* LEVEL CARDS */
+
+        .level-container {
+
+            display: flex;
+
+            justify-content: center;
+
+            gap: 30px;
+
+            flex-wrap: wrap;
+
+        }
+
+
+        .level-card {
+
+            width: 300px;
+
+            background-color: white;
+
+            padding: 35px 30px;
+
+            border-radius: 18px;
+
+            border: 1px solid #D7E8DD;
+
+            text-align: center;
+
+            box-shadow:
+                0 8px 20px
+                rgba(46, 135, 87, 0.12);
+
+            transition: 0.3s;
+
+        }
+
+
+        .level-card:hover {
+
+            transform: translateY(-8px);
+
+            box-shadow:
+                0 15px 30px
+                rgba(46, 135, 87, 0.20);
+
+        }
+
+
+        .level-icon {
+
+            width: 75px;
+
+            height: 75px;
+
+            margin: auto;
+
+            background-color: #E3F1E9;
+
+            border-radius: 50%;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            font-size: 35px;
+
+            margin-bottom: 20px;
+
+        }
+
+
+        .level-card h2 {
+
+            color: #2e8757;
+
+            font-size: 30px;
+
+        }
+
+
+        .level-card p {
+
+            color: #66756e;
+
+            line-height: 1.6;
+
+        }
+
+
+        .level-card a {
+
+            display: inline-block;
+
+            margin-top: 15px;
+
+            background-color: #2e8757;
+
+            color: white;
+
+            padding: 12px 22px;
+
+            border-radius: 7px;
+
+            text-decoration: none;
+
+            font-size: 15px;
+
+        }
+
+
+        .level-card a:hover {
+
+            background-color: #246B45;
+
+        }
+
+
+        /* FOOTER */
+
+        footer {
+
+            background-color: #174B30;
+
+            color: #C8DDD1;
+
+            text-align: center;
+
+            padding: 22px;
+
+        }
+
+
+        /* MOBILE VIEW */
+
+        @media(max-width: 768px) {
+
+            .page-header h1 {
+
+                font-size: 35px;
+
+            }
+
+
+            nav {
+
+                display: none;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- HEADER -->
+
+<header>
+
+    <div class="logo">
+
+        arivu<span>PRO</span>
+
+    </div>
+
+
+    <nav>
+
+        <a href="index.html">
+            Home
+        </a>
+
+        <a href="index.html">
+            Courses
+        </a>
+
+        <a href="#">
+            Sign In
+        </a>
+
+        <a href="#">
+            Sign Up
+        </a>
+
+    </nav>
+
+</header>
+
+
+
+<!-- PAGE HEADER -->
+
+<section class="page-header">
+
+    <h1>
+        CA Question Bank
+    </h1>
+
+    <p>
+        Select your CA level to access
+        the available question bank resources.
+    </p>
+
+</section>
+
+
+
+<!-- LEVEL SECTION -->
+
+<section class="level-section">
+
+
+    <div class="level-title">
+
+        <h2>
+            Choose Your Level
+        </h2>
+
+        <p>
+            Select Foundation, Intermediate or Final.
+        </p>
+
+    </div>
+
+
+
+    <div class="level-container">
+
+
+        <!-- FOUNDATION -->
+
+        <div class="level-card">
+
+            <div class="level-icon">
+                📘
+            </div>
+
+            <h2>
+                Foundation
+            </h2>
+
+            <p>
+                Access CA Foundation
+                subject-wise question banks.
+            </p>
+
+            <a href="ca-foundation.html">
+
+                Explore Foundation →
+
+            </a>
+
+        </div>
+
+
+
+        <!-- INTERMEDIATE -->
+
+        <div class="level-card">
+
+            <div class="level-icon">
+                📚
+            </div>
+
+            <h2>
+                Intermediate
+            </h2>
+
+            <p>
+                Access CA Intermediate
+                paper-wise question banks.
+            </p>
+
+            <a href="#">
+
+                Explore Intermediate →
+
+            </a>
+
+        </div>
+
+
+
+        <!-- FINAL -->
+
+        <div class="level-card">
+
+            <div class="level-icon">
+                🎓
+            </div>
+
+            <h2>
+                Final
+            </h2>
+
+            <p>
+                Access CA Final
+                paper-wise question banks.
+            </p>
+
+            <a href="#">
+
+                Explore Final →
+
+            </a>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    © 2026 ArivuPro Academy |
+    Question Bank Portal
+
+</footer>
+
+
+</body>
+
+</html>
